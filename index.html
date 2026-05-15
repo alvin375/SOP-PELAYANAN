@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pelayanan Online Akta Kelahiran</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#f1f5f9;
+      color:#0f172a;
+      scroll-behavior:smooth;
+    }
+
+    .hero{
+      min-height:100vh;
+      background:linear-gradient(135deg,#1d4ed8,#0f172a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:40px;
+    }
+
+    .hero-content{
+      max-width:900px;
+    }
+
+    .hero h1{
+      font-size:60px;
+      margin-bottom:20px;
+      line-height:1.1;
+    }
+
+    .hero p{
+      font-size:20px;
+      opacity:0.9;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 28px;
+      background:white;
+      color:#1d4ed8;
+      border-radius:50px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    section{
+      padding:80px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:42px;
+      margin-bottom:10px;
+      color:#1e3a8a;
+    }
+
+    .section-title p{
+      color:#64748b;
+      font-size:18px;
+    }
+
+    .card-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:white;
+      border-radius:20px;
+      padding:30px;
+      box-shadow:0 8px 25px rgba(0,0,0,0.08);
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#1d4ed8;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .card h3 i{
+      background:#dbeafe;
+      color:#2563eb;
+      width:38px;
+      height:38px;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:16px;
+    }
+
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap:25px;
+    }
+
+    .step{
+      display:flex;
+      gap:20px;
+      align-items:flex-start;
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    .number{
+      width:60px;
+      height:60px;
+      min-width:60px;
+      border-radius:50%;
+      background:#2563eb;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:24px;
+      font-weight:700;
+    }
+
+    .step-content h3{
+      margin-bottom:8px;
+      color:#0f172a;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .step-content h3 i{
+      color:#2563eb;
+      font-size:22px;
+    }
+
+    .step-content p{
+      color:#475569;
+      line-height:1.7;
+    }
+
+    .image-box{
+      margin-top:20px;
+      border:2px dashed #cbd5e1;
+      border-radius:16px;
+      padding:20px;
+      text-align:center;
+      background:#f8fafc;
+    }
+
+ .image-box img{
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border-radius:12px;
+  background:white;
+}
+
+    .image-box p{
+      margin-top:10px;
+      color:#64748b;
+      font-size:14px;
+    }
+
+    .flow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      justify-content:center;
+      margin-top:40px;
+    }
+
+    .flow-item{
+      background:#1d4ed8;
+      color:white;
+      padding:20px;
+      border-radius:18px;
+      min-width:180px;
+      text-align:center;
+      font-weight:600;
+      box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .flow-item i{
+      display:block;
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:30px;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:42px;
+      }
+
+      .step{
+        flex-direction:column;
+      }
+
+
+
+
+.flow-arrow{
+  align-items:center;
+}
+
+.arrow{
+  font-size:28px;
+  color:#2563eb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+@media(max-width:768px){
+
+  .flow-arrow{
+    flex-direction:column;
+  }
+
+  .arrow i{
+    transform:rotate(90deg);
+  }
+
+}
+
+
+.flow-item{
+  position:relative;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.flow-item:hover{
+  transform:translateY(-5px) scale(1.03);
+}
+
+.flow-item.active{
+  background:#16a34a;
+  transform:scale(1.05);
+}
+
+.flow-item .check-icon{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:white;
+  color:#16a34a;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:14px;
+  opacity:0;
+  transition:0.3s;
+}
+
+.flow-item.active .check-icon{
+  opacity:1;
+}
+
+.popup-info{
+  display:none;
+  margin-top:40px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+  animation:fadeIn 0.3s ease;
+  max-width:900px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+.popup-info.show{
+  display:block;
+}
+
+.popup-info h3{
+  color:#1d4ed8;
+  margin-bottom:15px;
+  font-size:28px;
+}
+
+.popup-info p{
+  color:#475569;
+  line-height:1.8;
+  font-size:18px;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>PELAYANAN ONLINE<br>AKTA KELAHIRAN</h1>
+      <p>Panduan Pengisian Permohonan Akta Kelahiran Melalui Google Form</p>
+      <a href="#materi" class="btn">Mulai Presentasi</a>
+    </div>
+  </section>
+
+  <!-- PENDAHULUAN -->
+  <section id="materi">
+    <div class="section-title">
+      <h2>Tentang Pelayanan Online</h2>
+      <p>Pelayanan administrasi kependudukan berbasis digital menggunakan Google Form</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fa-solid fa-mobile-screen-button"></i> Mudah</h3>
+        <p>Masyarakat dapat mengajukan permohonan dari rumah menggunakan smartphone atau komputer.</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-bolt"></i> Cepat</h3>
+        <p>Proses pengajuan dilakukan secara online tanpa harus datang langsung ke kantor.</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-cloud-arrow-up"></i> Praktis</h3>
+        <p>Dokumen persyaratan dapat diupload langsung melalui Google Form.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSYARATAN -->
+  <section style="background:#e2e8f0;">
+    <div class="section-title">
+      <h2>Persyaratan Akta Kelahiran</h2>
+      <p>Dokumen yang perlu disiapkan sebelum mengisi Google Form</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3><i class="fa-solid fa-users"></i> 1. Kartu Keluarga</h3>
+        <p>Foto atau scan KK yang masih berlaku.</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-id-card"></i> 2. KTP Orang Tua</h3>
+        <p>Foto atau scan KTP ayah dan ibu.</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-file-medical"></i> 3. Surat Keterangan Lahir</h3>
+        <p>Dokumen dari rumah sakit, bidan, atau puskesmas.</p>
+      </div>
+
+      <div class="card">
+        <h3><i class="fa-solid fa-book"></i> 4. Buku Nikah</h3>
+        <p>Foto atau scan buku nikah orang tua.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGKAH -->
+  <section>
+  <div class="section-title">
+    <h2><i class="fa-solid fa-list-check"></i> Langkah Pengisian Google Form</h2>
+    <p>Tutorial proses pengajuan pelayanan online akta kelahiran</p>
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-qrcode"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-link"></i> Membuka Link Google Form Dengan cara Scan QR</h3>
+        <p>Admin/Pemohon MenScan QR Code link Google Form pelayanan online yang diberikan oleh Disdukcapil.</p>
+
+        <div class="image-box">
+          <img src="https://raw.githubusercontent.com/alvin375/SAS/4867e0d8ae78e048dd75627e327a29cef9f79f82/Ungu%20dan%20Putih%20Modern%20Pentingnya%20Literasi%20Digital%20Poster.jpg" alt="Placeholder">
+          <p><i class="fa-solid fa-qrcode"></i> QR CODE Form pelayanan Akte Kelahiran</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-signature"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-file-signature"></i> TTD Secara Digital</h3>
+        <p>Pelapor Melakukan TTD Secara digital Dimenu TTD PELAPOR.</p>
+
+        <div class="image-box">
+          <img src="https://raw.githubusercontent.com/alvin375/SAS/8b0f6217c04878a2e8b8a8471a13b0a4a72c575c/Screenshot%202026-05-14%20224212.png" alt="Placeholder">
+          <p><i class="fa-solid fa-arrow-pointer"></i> klik menu TTD PELAPOR, kemudian akan di arahkan secara otomatis ke menu TTD digital</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-pen-nib"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-display"></i> Tampilan Menu TTD DIGITAL</h3>
+        <p>Pelapor Melakukan TTD Secara digital Dimenu TTD PELAPOR.</p>
+
+        <div class="image-box">
+          <img src="https://raw.githubusercontent.com/alvin375/SAS/8b0f6217c04878a2e8b8a8471a13b0a4a72c575c/Screenshot%202026-05-14%20224244.png" alt="Placeholder">
+          <p><i class="fa-solid fa-circle-info"></i> isi nama dan nik pelapor kemudian lakukan ttd dan klik kirim</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-keyboard"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-address-card"></i> Mengisi Data Pemohon</h3>
+        <p>Isi data lengkap seperti Nama, NIK, alamat, nomor HP, Data ayah dan ibu, data pelapor dan data saksi 1 dan 2.</p>
+
+        <div class="image-box">
+          <img src="https://raw.githubusercontent.com/alvin375/SAS/8b0f6217c04878a2e8b8a8471a13b0a4a72c575c/Screenshot%202026-05-14%20224324.png" alt="Placeholder">
+          <p><i class="fa-solid fa-user-pen"></i> Form pengisian data pemohon</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-upload"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-file-arrow-up"></i> Upload Dokumen Persyaratan</h3>
+        <p>Upload dokumen persyaratan sesuai ketentuan dalam format JPG/PNG.</p>
+
+        <div class="image-box">
+          <img src="https://raw.githubusercontent.com/alvin375/SAS/8b0f6217c04878a2e8b8a8471a13b0a4a72c575c/Screenshot%202026-05-14%20224434.png" alt="Placeholder">
+          <p><i class="fa-solid fa-cloud-arrow-up"></i> Upload dokumen persyaratan</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-paper-plane"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-share"></i> Kirim Formulir</h3>
+        <p>Pastikan data sudah benar kemudian tekan tombol kirim/submit.</p>
+
+        <div class="image-box">
+          <img src="https://raw.githubusercontent.com/alvin375/SAS/7841ecb8e54156e8bfecdb67ac05b4f58cc3a67d/Screenshot%202026-05-14%20230905.png" alt="Placeholder">
+          <p><i class="fa-solid fa-circle-check"></i> Tampilan jika formulir sudah terkirim</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-magnifying-glass"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-shield-halved"></i> Proses Verifikasi</h3>
+        <p>Petugas melakukan pemeriksaan dan verifikasi dokumen yang telah dikirim.</p>
+
+        <div class="image-box">
+          <img src="https://via.placeholder.com/900x350.png?text=Masukkan+Foto+Verifikasi" alt="Placeholder">
+          <p><i class="fa-solid fa-user-check"></i> Verifikasi data oleh petugas</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="number"><i class="fa-solid fa-circle-check"></i></div>
+      <div class="step-content">
+        <h3><i class="fa-solid fa-file-circle-check"></i> Dokumen Selesai</h3>
+        <p>Akta kelahiran selesai diproses dan dikirim melalui WhatsApp/email atau dapat diambil sesuai ketentuan.</p>
+
+        <div class="image-box">
+          <img src="https://via.placeholder.com/900x350.png?text=Masukkan+Foto+Dokumen+Selesai" alt="Placeholder">
+          <p><i class="fa-solid fa-envelope-open-text"></i> Dokumen selesai diproses</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+   <!-- FLOW -->
+<section style="background:#e2e8f0;">
+  <div class="section-title">
+    <h2>Alur Pelayanan</h2>
+    <p>Proses pelayanan online akta kelahiran</p>
+  </div>
+
+  <div class="flow flow-arrow">
+
+    <div class="flow-item" onclick="showInfo('form')">
+
+      <div class="check-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <i class="fa-solid fa-link"></i>
+      Buka Google Form
+    </div>
+
+    <div class="arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </div>
+
+    <div class="flow-item" onclick="showInfo('data')">
+
+      <div class="check-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <i class="fa-solid fa-pen"></i>
+      Isi Data
+    </div>
+
+    <div class="arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </div>
+
+    <div class="flow-item" onclick="showInfo('upload')">
+
+      <div class="check-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <i class="fa-solid fa-cloud-arrow-up"></i>
+      Upload Berkas
+    </div>
+
+    <div class="arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </div>
+
+    <div class="flow-item" onclick="showInfo('kirim')">
+
+      <div class="check-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <i class="fa-solid fa-paper-plane"></i>
+      Kirim Form
+    </div>
+
+    <div class="arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </div>
+
+    <div class="flow-item" onclick="showInfo('verifikasi')">
+
+      <div class="check-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <i class="fa-solid fa-shield-halved"></i>
+      Verifikasi
+    </div>
+
+    <div class="arrow">
+      <i class="fa-solid fa-arrow-right"></i>
+    </div>
+
+    <div class="flow-item" onclick="showInfo('selesai')">
+
+      <div class="check-icon">
+        <i class="fa-solid fa-check"></i>
+      </div>
+
+      <i class="fa-solid fa-file-circle-check"></i>
+      Dokumen Terbit
+    </div>
+
+  </div>
+
+  <div id="popupInfo" class="popup-info">
+
+    <h3 id="popupTitle">
+      Informasi
+    </h3>
+
+    <p id="popupText">
+      Klik salah satu alur pelayanan di atas untuk melihat penjelasan proses.
+    </p>
+
+  </div>
+
+</section>
+
+  <!-- PENUTUP -->
+  <section>
+    <div class="section-title">
+      <h2>Penutup</h2>
+      <p>Pelayanan online memberikan kemudahan, kecepatan, dan transparansi kepada masyarakat.</p>
+    </div>
+
+    <div class="card" style="text-align:center; max-width:800px; margin:auto;">
+      <h3>Terima Kasih</h3>
+      <p style="margin-top:15px; line-height:1.8;">
+        Silakan sesuaikan gambar dan identitas instansi sesuai kebutuhan.
+        Presentasi ini dapat digunakan untuk sosialisasi pelayanan online akta kelahiran.
+      </p>
+    </div>
+  </section>
+
+  <div class="footer">
+    © Pelayanan Online Administrasi Kependudukan
+  </div>
+
+
+
+
+<script>
+
+const dataInfo = {
+
+  form:{
+    title:'Buka Google Form',
+    text:'Masyarakat membuka link pelayanan melalui QR Code atau link yang diberikan oleh Disdukcapil.'
+  },
+
+  data:{
+    title:'Isi Data',
+    text:'Pemohon mengisi data lengkap sesuai dokumen kependudukan seperti NIK, nama lengkap, alamat dan data orang tua.'
+  },
+
+  upload:{
+    title:'Upload Berkas',
+    text:'Upload persyaratan seperti KK, KTP orang tua, surat keterangan lahir dan buku nikah.'
+  },
+
+  kirim:{
+    title:'Kirim Form',
+    text:'Pastikan seluruh data dan dokumen sudah benar kemudian tekan tombol kirim formulir.'
+  },
+
+  verifikasi:{
+    title:'Verifikasi',
+    text:'Petugas Disdukcapil melakukan pemeriksaan dan validasi data serta dokumen yang dikirim.'
+  },
+
+  selesai:{
+    title:'Dokumen Terbit',
+    text:'Akta kelahiran selesai diproses dan dikirim kepada pemohon melalui WhatsApp/email atau dapat diambil langsung.'
+  }
+
+};
+
+function showInfo(key){
+
+  document.querySelectorAll('.flow-item').forEach(item=>{
+    item.classList.remove('active');
+  });
+
+  event.currentTarget.classList.add('active');
+
+  document.getElementById('popupInfo').classList.add('show');
+
+  document.getElementById('popupTitle').innerText = dataInfo[key].title;
+
+  document.getElementById('popupText').innerText = dataInfo[key].text;
+
+}
+
+</script>
+
+</body>
+</html>
